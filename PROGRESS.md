@@ -12,6 +12,7 @@ Plan approved 2026-12-07 (vanilla HTML/CSS/JS, Playwright in scratchpad for brow
 
 - Paper sizes A4 / US Letter / A3 × landscape/portrait (state.paper; A3 = A4 layout scaled √2 in print). Fixed: print centring bug (place-items) that would have shifted A3 off-page; area count overlapping goal text. tsc clean · tests 12/12 · browser 65/65 + paper matrix 46/46
 - Download PNG (export.js draws the laid-out sheet onto a canvas; current paper/orientation, ~3400px long side) + Contribute link (header, GitHub icon; start screen link) → https://github.com/pushparajwastaken/harada-grid. tsc clean · tests 12/12 · browser 65/65 + papers 46/46 + download 27/27
+- Method explainer: first-screen intro + "How it works", header "?" help dialog (method + app tips + Contribute), next-step hint on fresh grids, README section. Mobile header: Contribute moved into dialog. tsc clean · tests 12/12 · browser 65 + 46 + 28 + help 24, all pass
 - AI integration (fill/coach/edit via copy-paste): planned, then CANCELLED by user 2026-12-07 before any code was written. Do not build.
 
 ## In progress

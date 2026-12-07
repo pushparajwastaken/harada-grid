@@ -214,11 +214,45 @@
 
     var p = H.progress(g);
     count.textContent = p.done + '/' + p.total;
+    renderNextHint(g, p);
 
     if (!gridEl.children.length) buildSkeleton(gridEl, true);
     paint(gridEl, g, false);
     fit(gridEl, FIT_SCREEN, 'px');
   }
+
+  /**
+   * One-line guidance for a fresh grid; disappears once the grid is under way.
+   * @param {import('./grid.js').Grid} g @param {{ filled: number }} p
+   */
+  function renderNextHint(g, p) {
+    var hint = $('next-hint');
+    var goals = g.areas.filter(function (a) { return a.goal; }).length;
+    var text = '';
+    if (!g.main) text = 'Start in the black centre cell: click it and write your main goal.';
+    else if (!goals) text = 'Next: click the 8 coloured cells around your goal and name the areas that would make it happen.';
+    else if (!p.filled) text = 'Next: click the empty cells around each coloured area and add 8 small, concrete actions.';
+    hint.textContent = text;
+    hint.hidden = !text;
+  }
+
+  // ---- help ----
+
+  var help = /** @type {HTMLDialogElement} */ ($('help'));
+  var helpButtons = document.querySelectorAll('.help-open');
+  for (var hb = 0; hb < helpButtons.length; hb++) {
+    helpButtons[hb].addEventListener('click', function () {
+      if (editing) commit(true);
+      help.showModal();
+    });
+  }
+  // Clicking the dimmed backdrop (outside the box) closes it too.
+  help.addEventListener('click', function (e) {
+    if (e.target !== help) return;
+    var r = help.getBoundingClientRect();
+    var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (!inside) help.close();
+  });
 
   // ---- inline editing ----
 

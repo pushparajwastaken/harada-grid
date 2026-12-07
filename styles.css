@@ -140,12 +140,80 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 }
 .start input:focus { outline: none; }
 .hint { color: var(--mute); margin: 12px 0 0; }
+.start { align-content: center; gap: 56px; }
+
+/* first-screen explainer */
+.intro {
+  width: min(640px, 100%);
+  border-top: 1px solid var(--ink);
+  padding-top: 16px;
+  color: #333;
+  line-height: 1.6;
+}
+.intro p { margin: 0 0 10px; }
+.intro-title {
+  color: var(--ink);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.link-button {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link-button:hover { background: none; }
+
+/* one-line guidance above a fresh grid */
+.next-hint {
+  flex: none;
+  position: sticky;
+  left: 0;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--ink);
+}
+
+/* help dialog */
+#bar .help-open { width: 32px; padding: 0; font-weight: 700; }
+.help {
+  width: min(620px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border: 1px solid var(--ink);
+  padding: 28px 32px;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+.help::backdrop { background: rgba(0, 0, 0, 0.35); }
+.help h2 { font-size: 18px; margin: 0 0 10px; letter-spacing: -0.01em; }
+.help h3 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 22px 0 8px;
+}
+.help p { margin: 0; }
+.help ol, .help ul { margin: 0; padding-left: 22px; }
+.help li { margin: 0 0 6px; }
+.help kbd { border: 1px solid var(--ink); padding: 0 4px; font: inherit; font-size: 11px; }
+.help-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
 
 /* ---- grid (shared by screen and sheet) ---- */
 
 .scroller {
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
   overflow: auto;
   padding: 16px;
   -webkit-overflow-scrolling: touch;
@@ -161,7 +229,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 #grid {
   width: 100%;
   max-width: 1680px;
-  height: 100%;
+  flex: 1 1 0;                  /* fill what's left under the optional hint line (never grow to content) */
   min-width: 756px;             /* 84px cells: scroll sideways on phones */
   min-height: 684px;            /* 76px rows */
   margin: 0 auto;
@@ -466,6 +534,9 @@ body.previewing { overflow: hidden; }
   .title { width: auto; flex: 1 1 0; font-size: 14px; }
   button, .btn { padding: 0 9px; height: 34px; }
   .wide { display: none; }
+  #bar .contribute { display: none; } /* still on the first screen and in the ? dialog */
+  .help { padding: 22px 20px; }
+  .start { gap: 36px; }
   .count { padding: 0 2px; }
   .block[class*=" a"] .cell.action { padding-right: 20px; }
   .cell { padding: 5px 6px; }

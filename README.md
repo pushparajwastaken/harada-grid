@@ -6,6 +6,19 @@ A minimal planner for the **Harada Method** (Open Window 64): one main goal, eig
 
 No account, no install, no tracking. Your grids stay in your browser.
 
+## What is the Harada Method?
+
+The Harada Method is a goal-setting method created by Japanese teacher and coach Takashi Harada. Its best-known tool, the **Open Window 64** chart, breaks one big goal into 64 small, doable actions. Baseball player Shohei Ohtani famously filled one in as a high-school student.
+
+How to fill it in:
+
+1. **Centre: your main goal.** Make it specific, and give it a deadline if you can.
+2. **The 8 cells around it: supporting areas.** These are the things that would make the goal happen, such as skills, habits, health, mindset or relationships.
+3. **Each outer block: 8 actions for that area.** Write concrete things you can actually do or repeat, like "Run 5 km every Sunday", not "Get fitter".
+4. **Work the sheet.** Tick actions as you do them, rewrite any that aren't helping, and keep the printed page where you'll see it every day.
+
+The app explains this on its first screen and in the **?** button, and it gives a one-line hint for the next step while a new grid is still empty.
+
 ## What it does
 
 - **The full 9×9 grid.** The main goal is in the centre, surrounded by eight supporting goals. Each supporting goal also sits at the centre of its own outer 3×3 block, with eight actions around it.

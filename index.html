@@ -19,6 +19,7 @@
     <a class="btn contribute" href="https://github.com/pushparajwastaken/harada-grid" target="_blank" rel="noopener noreferrer" title="Contribute on GitHub" aria-label="Contribute on GitHub">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="wide">Contribute</span>
     </a>
+    <button type="button" class="help-open" title="How the Harada Method works" aria-label="How the Harada Method works">?</button>
     <button type="button" class="primary" id="print">Print</button>
   </header>
 
@@ -28,13 +29,46 @@
         <label for="start-input">What is your main goal?</label>
         <input id="start-input" maxlength="80" spellcheck="false" required>
         <p class="hint">Enter to begin<span id="start-cancel-hint"> · Esc to cancel</span></p>
-        <p class="hint"><a class="quiet-link" href="https://github.com/pushparajwastaken/harada-grid" target="_blank" rel="noopener noreferrer">Open source · contribute on GitHub</a></p>
       </form>
+      <aside class="intro" aria-label="About the Harada Method">
+        <p class="intro-title">New to the Harada Method?</p>
+        <p>Write one big goal above. Next, surround it with <strong>8 areas</strong> that would make it happen, then give each area <strong>8 small actions</strong>. That's 64 concrete steps on one page that you can tick off, print and keep in sight.</p>
+        <p><button type="button" class="link-button help-open">How it works</button> · <a class="quiet-link" href="https://github.com/pushparajwastaken/harada-grid" target="_blank" rel="noopener noreferrer">Open source · contribute on GitHub</a></p>
+      </aside>
     </section>
     <div class="scroller" id="scroller" hidden>
+      <p class="next-hint" id="next-hint" role="status" hidden></p>
       <div class="grid" id="grid" role="grid" aria-label="Harada 9×9 grid"></div>
     </div>
   </main>
+
+  <dialog class="help" id="help" aria-labelledby="help-title">
+    <h2 id="help-title">The Harada Method</h2>
+    <p>A goal-setting method created by Japanese teacher and coach Takashi Harada. Its best-known tool, the <em>Open Window 64</em> chart, breaks one big goal into 64 small, doable actions. Baseball player Shohei Ohtani famously filled one in as a high-school student.</p>
+
+    <h3>How to fill it in</h3>
+    <ol>
+      <li><strong>Centre: your main goal.</strong> Make it specific, and give it a deadline if you can.</li>
+      <li><strong>The 8 coloured cells around it: supporting areas.</strong> These are the things that would make the goal happen, such as skills, habits, health, mindset or relationships.</li>
+      <li><strong>Each coloured block: 8 actions.</strong> Write concrete things you can actually do or repeat, like "Run 5 km every Sunday", not "Get fitter".</li>
+      <li><strong>Work the sheet.</strong> Tick actions as you do them, rewrite any that aren't helping, and keep the printed page where you'll see it every day.</li>
+    </ol>
+
+    <h3>Using this app</h3>
+    <ul>
+      <li>Click any cell to write in it. <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels, <kbd>Tab</kbd> moves to the next cell.</li>
+      <li>The small square in an action's corner marks it done.</li>
+      <li><strong>Print</strong> lets you pick the paper size and orientation, or download the sheet as an image.</li>
+      <li>Everything stays in this browser. Nothing is uploaded.</li>
+    </ul>
+
+    <form method="dialog" class="help-actions">
+      <a class="btn" href="https://github.com/pushparajwastaken/harada-grid" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Contribute
+      </a>
+      <button class="primary" value="close" autofocus>Got it</button>
+    </form>
+  </dialog>
 
   <div class="preview" id="preview" hidden>
     <div class="preview-bar">
