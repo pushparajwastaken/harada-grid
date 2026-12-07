@@ -1,0 +1,8 @@
+{
+  "name": "harada",
+  "private": true,
+  "description": "Minimal local-only Harada Method (Open Window 64) planner",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

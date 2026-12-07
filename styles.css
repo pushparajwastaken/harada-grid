@@ -1,0 +1,499 @@
+/* Harada — monochrome, mono type, eight muted accents. */
+
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --mute: #8a8a8a;
+  --font: ui-monospace, "SF Mono", "Cascadia Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --bar: 52px;
+}
+
+/* Accents: restrained, similar lightness, distinct hue. */
+.a0 { --c: #4a6a8a; } /* slate blue */
+.a1 { --c: #5f8a68; } /* sage */
+.a2 { --c: #b08a3e; } /* ochre */
+.a3 { --c: #b0634a; } /* terracotta */
+.a4 { --c: #7d5a7a; } /* plum */
+.a5 { --c: #3f7f7f; } /* teal */
+.a6 { --c: #7a7a45; } /* olive */
+.a7 { --c: #a86e7e; } /* dusty rose */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.35 var(--font);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+button {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 0 12px;
+  height: 32px;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn svg { flex: none; display: block; }
+button:hover, .btn:hover { background: #f2f2f2; }
+button:disabled { opacity: 0.5; cursor: progress; }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.quiet-link { color: inherit; text-underline-offset: 3px; }
+.quiet-link:hover { color: var(--ink); }
+button.primary { background: var(--ink); color: var(--paper); }
+button.primary:hover { background: #333; }
+button:focus-visible, select:focus-visible, .cell:focus-visible, input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---- header ---- */
+
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--bar);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ink);
+}
+.title {
+  flex: 0 1 auto;
+  min-width: 6ch;
+  width: 32ch;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 4px 0;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  background: transparent;
+}
+.title:hover { border-bottom-color: #ccc; }
+.title:focus { outline: none; border-bottom-color: var(--ink); }
+.picker {
+  height: 32px;
+  max-width: 22ch;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  padding: 0 6px;
+}
+.spacer { flex: 1; }
+.notice { font-weight: 700; }
+.count {
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px;
+  color: #444;
+}
+
+/* ---- empty state ---- */
+
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.start {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.start form { width: min(640px, 100%); }
+.start label {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+}
+.start input {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  padding: 8px 0;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 700;
+  background: transparent;
+  border-radius: 0;
+}
+.start input:focus { outline: none; }
+.hint { color: var(--mute); margin: 12px 0 0; }
+
+/* ---- grid (shared by screen and sheet) ---- */
+
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  padding: 2px;
+  background: var(--ink);       /* gaps become the grid lines */
+}
+#grid {
+  width: 100%;
+  max-width: 1680px;
+  height: 100%;
+  min-width: 756px;             /* 84px cells: scroll sideways on phones */
+  min-height: 684px;            /* 76px rows */
+  margin: 0 auto;
+}
+.block {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ink);
+  min-width: 0;
+  min-height: 0;
+}
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 6px 8px;
+  background: var(--paper);
+  cursor: text;
+  -webkit-tap-highlight-color: transparent;
+}
+.cell .t {
+  max-height: 100%;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* actions: faint tint of their area, top-left aligned, room for the tick */
+.block[class*=" a"] .cell.action {
+  background: color-mix(in srgb, var(--c) 7%, var(--paper));
+  justify-content: flex-start;
+  padding-right: 24px;
+}
+#grid .cell.action:hover { background: color-mix(in srgb, var(--c) 12%, var(--paper)); }
+.cell .t.clamped { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.3em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.3em), transparent); }
+#grid .cell.action.empty:not(.editing):hover::after {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--c) 70%, var(--paper));
+  font-size: 18px;
+}
+.cell.action.done .t { color: var(--mute); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* supporting goals: stronger tint + accent bar */
+.cell.goal {
+  background: color-mix(in srgb, var(--c) 20%, var(--paper));
+  box-shadow: inset 4px 0 0 var(--c);
+  padding-left: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+#grid .cell.goal:hover { background: color-mix(in srgb, var(--c) 27%, var(--paper)); }
+
+/* main goal: inverted */
+.cell.main {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-align: center;
+}
+
+.ph { color: color-mix(in srgb, currentColor 45%, transparent); font-weight: 400; }
+
+.tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+.tick::before { content: ""; position: absolute; inset: -12px; } /* bigger touch target */
+.done > .tick { background: var(--ink); }
+.done > .tick::after {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 0.5px;
+  width: 3.5px;
+  height: 7.5px;
+  border: solid var(--paper);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+button.tick:hover { background: #e6e6e6; }
+.done > button.tick:hover { background: #333; }
+
+.meta {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  font-size: 10px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: #333;
+}
+
+/* inline editor */
+.cell.editing { overflow: visible; z-index: 2; }
+.editor {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: calc(100% + 2px);
+  min-width: 180px;
+  min-height: calc(100% + 2px);
+  resize: none;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  padding: 6px 8px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: inherit;
+  text-align: left;
+  line-height: 1.35;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  outline: none;
+}
+.block:nth-child(3n) .cell:nth-child(3n) .editor { left: auto; right: -1px; } /* open inward at the right edge */
+.counter {
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  z-index: 3;
+  font-size: 10px;
+  color: var(--mute);
+  pointer-events: none;
+}
+
+/* ---- print preview ---- */
+
+body.previewing { overflow: hidden; }
+.preview {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: #e9e9e9;
+}
+.preview-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--bar);
+  padding: 10px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+.preview-bar button, .preview-bar select { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.preview-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 16px;
+}
+.sheet-frame { position: relative; box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15); background: var(--paper); }
+
+/* ---- the worksheet: width/height are set by app.js from the paper size and orientation
+   (printable area minus 8mm margins; A3 lays out at A4 size and prints scaled by --k = √2) ---- */
+
+.sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 7pt;
+  line-height: 1.2;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet-head {
+  flex: none;
+  height: 17mm;
+  display: flex;
+  align-items: stretch;
+  gap: 6mm;
+  border-bottom: 0.6mm solid var(--ink);
+  padding-bottom: 2mm;
+}
+.sheet-goal { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.sheet .label,
+.sheet-meta {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 6pt;
+}
+.sheet .label { margin-bottom: 1mm; }
+.goal-text {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  max-height: 11mm;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sheet-meta {
+  flex: none;
+  width: 62mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 0.8mm;
+  text-align: right;
+}
+.sheet-title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.sheet-grid {
+  flex: 1;
+  min-height: 0;
+  margin-top: 3mm;
+  gap: 0.6mm;
+  padding: 0.6mm;
+}
+.sheet-grid .block { gap: 0.2mm; }
+.sheet-grid .cell { padding: 1.2mm 1.4mm; cursor: default; }
+.sheet-grid .block[class*=" a"] .cell.action { padding-right: 4mm; }
+.sheet-grid .cell.goal { box-shadow: inset 1.2mm 0 0 var(--c); padding-left: 2.6mm; padding-bottom: 3mm; } /* room for the n/8 count */
+.sheet-grid .tick { top: 1.1mm; right: 1.1mm; width: 2.4mm; height: 2.4mm; border-width: 0.25mm; }
+.sheet-grid .tick::before { display: none; }
+.sheet-grid .done > .tick::after { left: 0.65mm; top: 0.1mm; width: 0.7mm; height: 1.4mm; border-width: 0 0.3mm 0.3mm 0; }
+.sheet-grid .meta { right: 1.2mm; bottom: 0.8mm; font-size: 5.5pt; }
+
+.sheet-key {
+  flex: none;
+  height: 6mm;
+  margin-top: 2mm;
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  font-size: 6pt;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.key { display: inline-flex; align-items: center; gap: 1.2mm; min-width: 0; max-width: 28mm; }
+.key > span { overflow: hidden; text-overflow: ellipsis; }
+.key .sw { flex: none; width: 2.6mm; height: 2.6mm; background: var(--c); }
+.key .muted { color: var(--mute); }
+.brand { margin-left: auto; text-transform: uppercase; letter-spacing: 0.14em; color: var(--mute); }
+
+/* ---- portrait worksheet: 210×297 minus 8mm margins. Cells are narrow and tall,
+   so the tick moves to the bottom edge to give text the full width. ---- */
+
+.sheet.portrait .sheet-head { height: 20mm; gap: 4mm; }
+.sheet.portrait .goal-text { max-height: 14mm; }
+.sheet.portrait .sheet-meta { width: 46mm; }
+.sheet.portrait .sheet-grid .block[class*=" a"] .cell.action { padding: 1.2mm 1.2mm 3.8mm; justify-content: flex-start; }
+.sheet.portrait .sheet-grid .tick { top: auto; bottom: 0.9mm; right: 1mm; }
+.sheet.portrait .sheet-key {
+  height: 10mm;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 1.2mm;
+  column-gap: 3mm;
+}
+.sheet.portrait .key { max-width: none; }
+.sheet.portrait .brand { display: none; }
+
+/* orientation switch in the preview bar */
+.segmented { display: inline-flex; margin-right: 8px; }
+.segmented button + button { border-left: 0; }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.segmented button[aria-pressed="true"]:hover { background: #333; }
+
+/* ---- small screens ---- */
+
+@media (max-width: 640px) {
+  :root { --bar: 48px; }
+  .bar { padding: 8px 10px; gap: 6px; }
+  .title { width: auto; flex: 1 1 0; font-size: 14px; }
+  button, .btn { padding: 0 9px; height: 34px; }
+  .wide { display: none; }
+  .count { padding: 0 2px; }
+  .block[class*=" a"] .cell.action { padding-right: 20px; }
+  .cell { padding: 5px 6px; }
+  .scroller { padding: 8px; }
+  .preview-bar > span:first-child { display: none; }
+  /* two tidy rows: paper + orientation, then Back + Print */
+  .preview-bar { flex-wrap: wrap; }
+  .preview-bar .spacer { display: none; }
+  .preview-bar #paper { flex: 1; max-width: none; }
+  .preview-bar .segmented { margin-right: 0; }
+  #preview-back, #preview-download, #preview-print { flex: 1 1 26%; padding: 0 6px; }
+}
+@media (pointer: coarse) {
+  .editor { font-size: 16px !important; } /* stop iOS zooming on focus */
+}
+
+/* ---- print: only the worksheet ---- */
+
+@page { size: A4 landscape; margin: 8mm; }
+
+@media print {
+  html, body { height: auto; background: var(--paper); display: block; }
+  body > *:not(.preview) { display: none !important; }
+  .preview { position: static; display: block !important; background: none; }
+  .preview-bar { display: none; }
+  /* place-items must be reset too: Chromium also applies justify-items in block layout,
+     which would centre the (unscaled) A3 sheet and push it off the page. */
+  .preview-stage { display: block; place-items: normal; padding: 0; overflow: visible; }
+  .sheet-frame { width: auto !important; height: auto !important; margin: 0; justify-self: start; box-shadow: none; }
+  .sheet { position: relative; transform: scale(var(--k, 1)) !important; break-inside: avoid; page-break-inside: avoid; }
+}
